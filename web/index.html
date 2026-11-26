@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Collections Ops Toolkit</title>
+<style>
+  :root { --ink:#16323f; --soft:#5d7682; --line:#dde5e9; --bg:#f4f6f8; --accent:#1f6f8b; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, "Segoe UI", sans-serif; background:var(--bg); color:var(--ink); }
+  main { max-width: 980px; margin: 0 auto; padding: 20px 16px 60px; }
+  h1 { font-size: 24px; margin: 0 0 4px; }
+  p.lead { color: var(--soft); margin: 0 0 18px; }
+  section { background:#fff; border-radius:14px; padding:16px; margin-bottom:14px; box-shadow:0 1px 3px rgba(0,0,0,.05); }
+  h2 { font-size: 17px; margin: 0 0 8px; }
+  label { display:block; font-size:13px; color:var(--soft); margin:6px 0 2px; }
+  input, textarea, select { width:100%; font:inherit; padding:7px 9px; border:1px solid var(--line); border-radius:8px; }
+  button { margin-top:10px; background:var(--accent); color:#fff; border:0; border-radius:999px; padding:7px 16px; font-weight:600; cursor:pointer; }
+  pre { background:#f7f9fa; border-radius:8px; padding:10px; overflow:auto; font-size:12.5px; }
+  .row { display:grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Collections Ops Toolkit</h1>
+  <p class="lead">Name flipping, promise import, drip campaigns with exclusions and a do-not-contact list, and a daily agenda per analyst.</p>
+
+  <section>
+    <h2>Flip names</h2>
+    <form id="fNames"><label>Spreadsheet (.xlsx / .csv)</label><input type="file" name="file" required>
+      <button>Download flipped file</button></form>
+  </section>
+
+  <section>
+    <h2>Promise import</h2>
+    <form id="fPromises"><label>Promise export (.xlsx / .csv)</label><input type="file" name="file" required>
+      <label>Only promises registered on (optional)</label><input type="date" name="day">
+      <button>Download import file</button></form>
+  </section>
+
+  <section>
+    <h2>Do-not-contact list</h2>
+    <label>Phones or mails, one per line</label><textarea id="blEntries" rows="3"></textarea>
+    <label>Reason</label><input id="blReason">
+    <button id="blAdd">Add</button>
+    <pre id="blOut"></pre>
+  </section>
+
+  <section>
+    <h2>Campaigns</h2>
+    <div class="row">
+      <div><label>Name</label><input id="cName" value="sample"></div>
+      <div><label>Channel</label><select id="cChannel"><option>sms</option><option>mail</option><option>whatsapp</option><option>voice</option></select></div>
+      <div><label>Per hour</label><input id="cPerHour" type="number" value="600"></div>
+    </div>
+    <label>Message (use {{column}} placeholders)</label><textarea id="cBody" rows="2">Hello {{name}}, please contact us about account {{account}}.</textarea>
+    <label>Recipients file (.xlsx / .csv with account, destination, ... columns)</label><input type="file" id="cFile">
+    <button id="cCreate">Create (draft)</button>
+    <pre id="cOut"></pre>
+  </section>
+
+  <section>
+    <h2>Today's agenda</h2>
+    <label>User</label><input id="aUser" value="analyst">
+    <button id="aLoad">Load</button>
+    <pre id="aOut"></pre>
+  </section>
+</main>
+<script>
+async function download(form, url) {
+  const r = await fetch(url, { method: "POST", body: new FormData(form) });
+  if (!r.ok) { alert((await r.json()).error || r.status); return; }
+  const blob = await r.blob();
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = (r.headers.get("Content-Disposition") || "").split("filename=")[1] || "result.xlsx";
+  a.click();
+}
+document.getElementById("fNames").onsubmit = (e) => { e.preventDefault(); download(e.target, "/api/names/flip"); };
+document.getElementById("fPromises").onsubmit = (e) => { e.preventDefault(); download(e.target, "/api/promises/import"); };
+document.getElementById("blAdd").onclick = async () => {
+  const r = await fetch("/api/blacklist", { method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ entries: document.getElementById("blEntries").value, reason: document.getElementById("blReason").value }) });
+  document.getElementById("blOut").textContent = JSON.stringify(await r.json(), null, 2);
+};
+document.getElementById("cCreate").onclick = async () => {
+  const fd = new FormData();
+  fd.append("name", document.getElementById("cName").value);
+  fd.append("channel", document.getElementById("cChannel").value);
+  fd.append("per_hour", document.getElementById("cPerHour").value);
+  fd.append("body", document.getElementById("cBody").value);
+  const f = document.getElementById("cFile").files[0];
+  if (f) fd.append("file", f);
+  const r = await fetch("/api/campaigns", { method: "POST", body: fd });
+  document.getElementById("cOut").textContent = JSON.stringify(await r.json(), null, 2);
+};
+document.getElementById("aLoad").onclick = async () => {
+  const r = await fetch("/api/agenda?user=" + encodeURIComponent(document.getElementById("aUser").value));
+  document.getElementById("aOut").textContent = JSON.stringify(await r.json(), null, 2);
+};
+</script>
+</body>
+</html>

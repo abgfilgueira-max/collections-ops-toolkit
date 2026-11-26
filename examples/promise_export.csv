@@ -1,0 +1,21 @@
+Product number,Phone (registry),Contact phone,Promise date,Amount,Status,Registered,Channel,Direction,Type
+ACC0001,9990810111,,2026-01-17,42900,Cancelled,2026-01-14,Chat,inbound,Single payment
+ACC0002,9996135241,9996135241,2026-01-18,37150,Pending,2026-01-13,Call,outbound,Single payment
+ACC0003,9990629072,9990629072,2026-01-20,12800,Cancelled,2026-01-13,Call,outbound,Single payment
+ACC0004,9991171979,,2026-01-15,12850,Pending,2026-01-12,Chat,inbound,Single payment
+ACC0005,9997122250,,2026-01-22,43550,Cancelled,2026-01-14,Chat,inbound,Single payment
+ACC0006,9993745328,,2026-01-19,1200,Pending,2026-01-14,Chat,inbound,Single payment
+ACC0007,9996655194,9996655194,2026-01-18,32200,Pending,2026-01-12,Call,outbound,Single payment
+ACC0008,9999339287,9999339287,2026-01-17,36350,Pending,2026-01-14,Call,outbound,Single payment
+ACC0009,9992420198,9992420198,2026-01-15,24350,Pending,2026-01-14,Call,outbound,Single payment
+ACC0010,9999399557,9999399557,2026-01-21,21350,Overdue,2026-01-14,Call,outbound,Single payment
+ACC0011,9999583219,9999583219,2026-01-21,33450,Pending,2026-01-13,Call,outbound,Single payment
+ACC0012,9999189627,,2026-01-15,11650,Pending,2026-01-13,Chat,inbound,Single payment
+ACC0013,9993455413,,2026-01-19,31750,Overdue,2026-01-13,Chat,inbound,Single payment
+ACC0014,9995270514,,2026-01-15,28450,Cancelled,2026-01-12,Chat,inbound,Single payment
+ACC0015,9996066345,9996066345,2026-01-13,4600,Pending,2026-01-12,Call,outbound,Single payment
+ACC0016,9994095259,9994095259,2026-01-15,33450,Overdue,2026-01-12,Call,outbound,Single payment
+ACC0017,9998811335,9998811335,2026-01-19,25250,Pending,2026-01-13,Call,outbound,Single payment
+ACC0018,9994830794,,2026-01-20,24850,Pending,2026-01-12,Chat,inbound,Single payment
+ACC0019,9997014936,9997014936,2026-01-15,8350,Pending,2026-01-13,Call,outbound,Single payment
+ACC0020,9998203439,9998203439,2026-01-17,25500,Overdue,2026-01-12,Call,outbound,Single payment
